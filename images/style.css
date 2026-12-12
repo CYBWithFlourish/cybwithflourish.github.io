@@ -220,3 +220,17 @@ a.tag.tag-link:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 /* hackathon date labels */
 .hack-list .hack-date{flex:none;min-width:62px;color:var(--muted);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
 @media (max-width:640px){.hack-list .hack-date{min-width:58px;font-size:11.5px}}
+
+/* co-builder team line (wraps cleanly as more co-builders are added) */
+.collab.collab-team{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:8px;padding-top:0}
+.collab-team + .award-link{margin-top:6px}
+.collab-team .sep{color:var(--muted)}
+.collab-person{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* compact 6 co-builder row: avatar + short name, no separators */
+.collab.collab-team{gap:3px 6px}
+.collab-team a{gap:3px;white-space:nowrap;font-weight:500}
+.collab-team .collab-avatar{width:16px;height:16px}
+.collab-team a:hover{text-decoration:underline}
+.collab .collab-avatar.collab-mono{display:inline-grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:8px;font-weight:600;letter-spacing:-.02em;line-height:1}
+:root[data-theme="dark"] .collab .collab-avatar.collab-mono{background:#21262d;border-color:#484f58;color:#c9d1d9}
