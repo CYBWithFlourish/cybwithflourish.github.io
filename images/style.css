@@ -87,7 +87,7 @@ h3{font-size:17px;font-weight:600;margin:22px 0 10px}
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .proj{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);color:var(--text);scroll-margin-top:20px}
 .proj:target{border-color:var(--gold-border);box-shadow:0 0 0 3px rgba(212,167,44,.25)}
-#project-g4term{border-color:var(--gold-border)}
+#project-g4term,#project-suirify{border-color:var(--gold-border)}
 .proj .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .proj .name{font-weight:600;color:var(--link);font-size:15px}
 .proj .owner{font-weight:400;color:var(--muted)}
@@ -162,3 +162,61 @@ footer{max-width:860px;margin:0 auto;padding:18px 16px 30px;display:flex;justify
   .x-pop::before{left:auto;right:72px}
   footer{flex-direction:column;gap:4px;text-align:center}
 }
+
+/* skills sub-labels */
+.skill-sub{text-align:center;margin:14px 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.skill-group h3 + .skill-sub{margin-top:4px}
+.badge img{border-radius:4px}
+
+/* Sui ecosystem stack popover (matches the X popover style) */
+.sui-wrap{position:relative;display:inline-flex}
+button.badge.sui-btn{font-family:inherit;line-height:inherit;cursor:pointer;padding-right:10px}
+.sui-btn:hover,.sui-wrap.open .sui-btn,.sui-wrap:hover .sui-btn{border-color:#94a3b8}
+.sui-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.sui-btn .caret{font-size:10px;color:#59636e;margin-left:-1px;transition:transform .12s ease}
+.sui-pop{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-4px);width:236px;max-width:calc(100vw - 24px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px 8px 10px;text-align:left;opacity:0;visibility:hidden;transition:opacity .12s ease,transform .12s ease,visibility .12s;z-index:20;cursor:default}
+.sui-pop::before{content:"";position:absolute;top:-6px;left:calc(50% - var(--sui-shift,0px));width:10px;height:10px;background:var(--bg);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.sui-wrap:hover .sui-pop,.sui-wrap:focus-within .sui-pop,.sui-wrap.open .sui-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sui-pop .hd{display:block;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:2px 4px 7px}
+.sui-items{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}
+.sui-items span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:500;white-space:nowrap}
+.sui-items span::before{content:"";width:6px;height:6px;border-radius:50%;background:#4da2ff;flex:none}
+
+/* org cards: div containers with individual links */
+.org .logo-link{flex:none;display:block;line-height:0;border-radius:12px}
+.org h3 a{color:var(--text)}
+.org h3 a:hover{color:var(--link);text-decoration:none}
+.org .meta a{color:var(--link)}
+
+/* clickable skill badges */
+a.badge{cursor:pointer;transition:border-color .12s ease,box-shadow .12s ease}
+a.badge:hover{text-decoration:none;border-color:#94a3b8;box-shadow:0 1px 3px rgba(140,149,159,.25)}
+a.badge:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.sui-pop .hd a{color:var(--muted)}
+.sui-pop .hd a:hover{color:var(--link);text-decoration:none}
+.sui-items a{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:500;white-space:nowrap}
+.sui-items a:hover{text-decoration:none;border-color:#4da2ff;color:var(--link)}
+.sui-items a::before{content:"";width:6px;height:6px;border-radius:50%;background:#4da2ff;flex:none}
+
+/* mobile: anchor the Sui popover to the badge's left edge, then clamp into the viewport via JS */
+@media (max-width:640px){
+  .sui-pop{left:0;right:auto;transform:translateY(-4px);max-width:calc(100vw - 32px)}
+  .sui-wrap:hover .sui-pop,.sui-wrap:focus-within .sui-pop,.sui-wrap.open .sui-pop{transform:translateY(0)}
+  .sui-pop::before{left:calc(var(--sui-arrow,40px));transform:translateX(-50%) rotate(45deg)}
+}
+
+/* clickable package tags (PyPI, npm) */
+a.tag.tag-link{color:var(--link);border-color:var(--line);cursor:pointer;transition:border-color .12s ease,background .12s ease}
+a.tag.tag-link:hover{text-decoration:none;border-color:var(--link);background:var(--bg)}
+a.tag.tag-link:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+/* co-builder credit on project cards */
+.collab{margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--muted)}
+.meta + .collab{margin-top:8px;padding-top:0}
+.collab a{display:inline-flex;align-items:center;gap:5px;color:var(--link);vertical-align:middle}
+.collab .collab-avatar{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#fff;flex:none;display:inline-block}
+:root[data-theme="dark"] .collab .collab-avatar{border-color:#484f58}
+
+/* hackathon date labels */
+.hack-list .hack-date{flex:none;min-width:62px;color:var(--muted);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+@media (max-width:640px){.hack-list .hack-date{min-width:58px;font-size:11.5px}}

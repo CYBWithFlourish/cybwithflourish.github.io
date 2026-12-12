@@ -31,6 +31,29 @@
   xb.addEventListener('click',function(e){ e.stopPropagation(); var o=wrap.classList.toggle('open'); xb.setAttribute('aria-expanded', o?'true':'false'); });
   document.addEventListener('click',function(e){ if(!wrap.contains(e.target)){ wrap.classList.remove('open'); xb.setAttribute('aria-expanded','false'); } });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ wrap.classList.remove('open'); xb.setAttribute('aria-expanded','false'); } });
+
+  // Sui ecosystem stack popover: hover (CSS) + click/tap toggle, clamped inside the viewport
+  var sw=document.getElementById('sui-wrap'), sb=document.getElementById('sui-btn'), sp=document.getElementById('sui-pop');
+  if(sw&&sb&&sp){
+    function placeSui(){
+      sw.style.setProperty('--sui-shift','0px');
+      sp.style.marginLeft='0px';
+      var r=sp.getBoundingClientRect(), pad=12, dx=0;
+      if(r.left<pad) dx=pad-r.left; else if(r.right>window.innerWidth-pad) dx=(window.innerWidth-pad)-r.right;
+      sw.style.setProperty('--sui-shift',dx+'px');
+      sp.style.marginLeft=dx+'px';
+      var wr=sw.getBoundingClientRect(), pr=sp.getBoundingClientRect();
+      sw.style.setProperty('--sui-arrow',(wr.left+wr.width/2-pr.left)+'px');
+    }
+    function setSui(o){ sw.classList.toggle('open',o); sb.setAttribute('aria-expanded',o?'true':'false'); if(o) placeSui(); }
+    sb.addEventListener('click',function(e){ e.stopPropagation(); setSui(!sw.classList.contains('open')); });
+    sw.addEventListener('mouseenter',placeSui);
+    sb.addEventListener('focus',placeSui);
+    window.addEventListener('resize',placeSui);
+    document.addEventListener('click',function(e){ if(!sw.contains(e.target)) setSui(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ setSui(false); if(sw.contains(document.activeElement)) sb.blur(); } });
+    placeSui();
+  }
 })();
 </script>
 </body>
