@@ -1,22 +1,22 @@
-title: CWBWITHFLOURISH'S Portfolio
-description: >-
-  Cyber Security | Purple 🟣 teaming | Aspiring Ethical Hacker, 
-  Pen tester, 🐞 bounter | Agentic Engnr. | Kali, Python, AI, | Web3
-
+title: CYBWITHFLOURISH · FLOURISH
+description: "Portfolio of FLOURISH (cybwithflourish): security-minded builder working across cybersecurity, Web3, and agentic AI."
+url: https://cybwithflourish.tech
 author:
-  name: CYBWITHFLOURISH
-  github_username: CYBWITHFLOURISH
-
-social:
-  links:
-    - https://x.com/cybwithflourish/
-    - https://linkedin.com/in/cybflourish/
-    - https://github.com/cybwithflourish
-    - https://instagram.com/cybwithflourish/
-    - https://medium.com/@cybwithflourish/
-    - https://dev.to/cybwithflourish/
-
-theme: jekyll-theme-minimal
+  name: FLOURISH
+  github_username: CYBWithFlourish
+  twitter_username: cybwithflourish
+twitter:
+  username: cybwithflourish
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /images/og-preview.png
 plugins:
   - jekyll-seo-tag
-  - jekyll-feed
+markdown: kramdown
+exclude:
+  - preview.html
+  - README-LOCAL.md
+  - Gemfile

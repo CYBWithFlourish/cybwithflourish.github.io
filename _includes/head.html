@@ -1,7 +1,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- seo -%}
-
-<link rel="icon" href="https://github.com/{{ site.github_username }}.png" type="image/png">
-
+<title>{{ page.title | default: site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="icon" type="image/png" href="https://github.com/CYBWithFlourish.png">
+<link rel="apple-touch-icon" href="https://github.com/CYBWithFlourish.png">
 <link rel="stylesheet" href="{{ '/images/style.css' | relative_url }}">
+{% seo %}
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}
+document.documentElement.setAttribute('data-theme',t||'light');})();
+</script>

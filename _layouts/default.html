@@ -1,61 +1,37 @@
-<!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    {% include head.html %}
-  </head>
-  <body>
-    <!-- 1. Floating Theme Switcher Button Added Here -->
-    <button id="theme-switcher" class="theme-switcher">Toggle Theme</button>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+{% include head.html %}
+</head>
+<body>
 
-    <div class="wrapper">
-      <section>
-        {{ content }}
-      </section>
-    </div>
+<div class="topbar"><div class="inner">
+  <div class="brand"><img src="https://github.com/CYBWithFlourish.png" alt="FLOURISH" class="brand-avatar">CYBWITHFLOURISH <span class="h">/ portfolio</span></div>
+  <nav class="topnav"><a href="#orgs">Organizations</a><a href="#work">Work</a><a href="#hackathons">Hackathons</a><a href="#skills">Skills</a><a href="#writing">Writing</a></nav>
+  <button class="toggle" id="theme-toggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="toggle-label">Dark</span></button>
+</div></div>
 
-    <!-- 2. JavaScript for Theme Toggling Added Here -->
-    <script>
-      // Self-invoking function to avoid polluting the global namespace
-      (function() {
-        const themeSwitcher = document.getElementById('theme-switcher');
-        const body = document.body;
+{{ content }}
+<footer><span>© 2026 FLOURISH · cybwithflourish.tech</span><span>Built with Markdown on GitHub Pages</span></footer>
 
-        // This function applies the theme by adding/removing the .dark-mode class
-        const applyTheme = (theme) => {
-          if (theme === 'dark') {
-            body.classList.add('dark-mode');
-            themeSwitcher.textContent = 'Light Mode'; // Update button text
-          } else {
-            body.classList.remove('dark-mode');
-            themeSwitcher.textContent = 'Dark Mode'; // Update button text
-          }
-        };
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme-toggle');
+  function apply(theme){
+    root.setAttribute('data-theme',theme);
+    btn.querySelector('.toggle-label').textContent = theme==='dark' ? 'Light' : 'Dark';
+    document.querySelectorAll('img.stat').forEach(function(img){ img.src = theme==='dark' ? img.dataset.dark : img.dataset.light; });
+  }
+  btn.addEventListener('click',function(){ var t=root.getAttribute('data-theme')==='dark'?'light':'dark'; apply(t); try{localStorage.setItem('theme',t);}catch(e){} });
+  var saved=null; try{saved=localStorage.getItem('theme');}catch(e){}
+  apply(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 
-        // This function toggles the theme and saves the choice to localStorage
-        const toggleTheme = () => {
-          const isDarkMode = body.classList.contains('dark-mode');
-          const newTheme = isDarkMode ? 'light' : 'dark';
-          localStorage.setItem('theme', newTheme); // Save the user's choice
-          applyTheme(newTheme);
-        };
-
-        // Add the click event listener to the button
-        themeSwitcher.addEventListener('click', toggleTheme);
-
-        // On page load, apply the correct theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-          // If a theme is saved in localStorage, use it
-          applyTheme(savedTheme);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          // Otherwise, check for the system's default preference
-          applyTheme('dark');
-        } else {
-          // Default to light theme if no preference is found
-          applyTheme('light');
-        }
-      })();
-    </script>
-
-  </body>
+  // X multi-account popover: hover (CSS) + click/tap toggle
+  var wrap=document.getElementById('x-wrap'), xb=document.getElementById('x-btn');
+  xb.addEventListener('click',function(e){ e.stopPropagation(); var o=wrap.classList.toggle('open'); xb.setAttribute('aria-expanded', o?'true':'false'); });
+  document.addEventListener('click',function(e){ if(!wrap.contains(e.target)){ wrap.classList.remove('open'); xb.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ wrap.classList.remove('open'); xb.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+</body>
 </html>
